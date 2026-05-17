@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اطمّن</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+<div class="login-card fade-up">
+
+    <div class="logo-box">❤️</div>
+
+    <h1 id="title">إنشاء حساب</h1>
+    <p>منصة ذكية للعناية بصحتك</p>
+
+    <!-- 🟢 Register -->
+    <div id="registerBox">
+
+        <input id="name" placeholder="الاسم">
+        <input id="email" placeholder="الإيميل">
+        <input id="password" type="password" placeholder="كلمة المرور">
+
+        <input id="age" type="number" placeholder="العمر">
+        <input id="weight" type="number" placeholder="الوزن">
+        <input id="height" type="number" placeholder="الطول">
+
+        <select id="gender">
+            <option value="">النوع</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+        </select>
+
+        <select id="blood">
+            <option value="">فصيلة الدم</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+        </select>
+
+        <button class="main-btn" onclick="register()">إنشاء حساب</button>
+
+        <small onclick="showLogin()" style="cursor:pointer">
+            عندك حساب؟ سجل دخول
+        </small>
+
+    </div>
+
+    <!-- 🔵 Login -->
+    <div id="loginBox" style="display:none;">
+
+        <input id="loginEmail" placeholder="الإيميل">
+        <input id="loginPassword" type="password" placeholder="كلمة المرور">
+
+        <button class="main-btn" onclick="login()">دخول</button>
+
+        <small onclick="showRegister()" style="cursor:pointer">
+            إنشاء حساب جديد
+        </small>
+
+    </div>
+
+</div>
+
+<script>
+
+// 📦 عناصر
+const registerBox = document.getElementById("registerBox");
+const loginBox = document.getElementById("loginBox");
+const title = document.getElementById("title");
+
+// 🔁 تبديل
+function showLogin(){
+  registerBox.style.display = "none";
+  loginBox.style.display = "block";
+  title.innerText = "تسجيل الدخول";
+}
+
+function showRegister(){
+  registerBox.style.display = "block";
+  loginBox.style.display = "none";
+  title.innerText = "إنشاء حساب";
+}
+
+// 🟢 تسجيل
+function register(){
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const age = document.getElementById("age").value;
+  const weight = document.getElementById("weight").value;
+  const height = document.getElementById("height").value;
+  const gender = document.getElementById("gender").value;
+  const blood = document.getElementById("blood").value;
+
+  // ✅ تحقق
+  if(!name || !email || !password){
+    alert("املى البيانات الأساسية");
+    return;
+  }
+
+  // ✅ ايميل
+  if(!email.includes("@")){
+    alert("اكتب ايميل صحيح");
+    return;
+  }
+
+  // ❗ موجود قبل كده
+  if(localStorage.getItem("user_" + email)){
+    alert("الحساب موجود بالفعل");
+    return;
+  }
+
+  const user = {
+    name,
+    email,
+    password,
+    age,
+    weight,
+    height,
+    gender,
+    blood,
+    joinDate: new Date().toLocaleDateString()
+  };
+
+  localStorage.setItem("user_" + email, JSON.stringify(user));
+
+  alert("تم إنشاء الحساب ✅");
+
+  showLogin();
+}
+
+// 🔵 دخول
+function login(){
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if(!email || !password){
+    alert("املى البيانات");
+    return;
+  }
+
+  const stored = localStorage.getItem("user_" + email);
+
+  if(!stored){
+    alert("الحساب غير موجود");
+    return;
+  }
+
+  const user = JSON.parse(stored);
+
+  if(user.password !== password){
+    alert("كلمة المرور غلط");
+    return;
+  }
+
+  // 🔓 دخول
+  sessionStorage.setItem("loggedIn", "true");
+  localStorage.setItem("user", JSON.stringify(user));
+
+  // 🔥 أهم حاجة (اتأكد الملف موجود)
+  window.location.href = "home.html";
+}
+
+// 🧠 دخول تلقائي
+if(sessionStorage.getItem("loggedIn")){
+  window.location.href = "home.html";
+}
+
+</script>
+
+</body>
+</html>

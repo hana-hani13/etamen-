@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="الحالة النفسية" data-en="Mental Health">الحالة النفسية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-bg">
+
+<div class="page-wrap">
+
+<header class="inside-header fade-down">
+    <h1>الحالة النفسية</h1>
+    <a href="home.html" class="back-btn">رجوع</a>
+</header>
+
+<section class="glass-card fade-up">
+
+    <h2>كيف تشعر اليوم؟</h2>
+    <p>تابع مزاجك ومستوى التوتر</p>
+
+    <!-- Mood Grid - محسن -->
+    <div class="mood-grid">
+        <div class="mood-item" data-mood="😣"><span>😣</span><span>سيء</span></div>
+        <div class="mood-item" data-mood="😔"><span>😔</span><span>حزين</span></div>
+        <div class="mood-item active-mood" data-mood="😐"><span>😐</span><span>عادي</span></div>
+        <div class="mood-item" data-mood="🙂"><span>🙂</span><span>جيد</span></div>
+        <div class="mood-item" data-mood="😄"><span>😄</span><span>ممتاز</span></div>
+    </div>
+
+    <h3 class="stress-title">مستوى التوتر</h3>
+
+    <div class="stress-bar">
+        <div class="stress-fill"></div>
+    </div>
+
+    <p class="stress-num">5 / 10</p>
+
+    <button class="main-btn full-btn" onclick="saveMood()">
+        حفظ التقييم
+    </button>
+
+    <!-- AI Advice -->
+    <div id="aiAdvice" class="ai-box"></div>
+
+</section>
+
+<section class="result-box fade-up">
+    <h3>آخر المتابعات</h3>
+    <div id="journalList"></div>
+</section>
+
+</div>
+
+<script src="mental.js"></script>
+</body>
+</html>

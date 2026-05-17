@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الملف الشخصي</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-bg">
+
+<div class="page-wrap fade-up">
+
+    <!-- 🔝 Header -->
+    <div class="inside-header">
+        <h1>👤 الملف الشخصي</h1>
+        <a href="home.html" class="back-btn">⬅ رجوع</a>
+    </div>
+
+    <!-- 👤 البيانات -->
+    <div class="glass-card">
+
+        <div class="profile-top">
+            <div class="avatar-box" id="avatar">🙂</div>
+
+            <div>
+                <h2 id="name"></h2>
+                <p id="age"></p>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <h3 id="weight"></h3>
+                <span>الوزن</span>
+            </div>
+
+            <div class="profile-item">
+                <h3 id="height"></h3>
+                <span>الطول</span>
+            </div>
+
+            <div class="profile-item">
+                <h3 id="gender"></h3>
+                <span>النوع</span>
+            </div>
+
+            <div class="profile-item">
+                <h3 id="blood"></h3>
+                <span>فصيلة الدم</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ✏️ تعديل -->
+    <div class="glass-card">
+
+        <h2>تعديل البيانات</h2>
+
+        <input id="editName" placeholder="الاسم">
+        <input id="editAge" type="number" placeholder="العمر">
+        <input id="editWeight" type="number" placeholder="الوزن">
+        <input id="editHeight" type="number" placeholder="الطول">
+
+        <select id="editGender">
+            <option value="">النوع</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+        </select>
+
+        <select id="editBlood">
+            <option value="لا أعرف">فصيلة الدم</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+
+        <button class="main-btn full-btn" onclick="save()">💾 حفظ</button>
+
+    </div>
+
+    <!-- ⚙️ إعدادات -->
+    <div class="glass-card">
+        <a href="#" onclick="logout()">تسجيل خروج ⟶</a>
+    </div>
+
+</div>
+
+<script>
+
+// 🔒 حماية
+if(!sessionStorage.getItem("loggedIn")){
+  location.href = "index.html";
+}
+
+let user = JSON.parse(localStorage.getItem("user")) || {};
+
+// 🎨 عرض البيانات
+function render(){
+
+  document.getElementById("name").innerText = user.name || "مستخدم";
+  document.getElementById("age").innerText = "العمر: " + (user.age || "-");
+
+  document.getElementById("weight").innerText = user.weight || "-";
+  document.getElementById("height").innerText = user.height || "-";
+  document.getElementById("gender").innerText = user.gender || "-";
+  document.getElementById("blood").innerText = user.blood || "-";
+
+  // 👤 avatar
+  const avatar = document.getElementById("avatar");
+  if(user.gender === "ذكر") avatar.innerText = "👨";
+  else if(user.gender === "أنثى") avatar.innerText = "👩";
+  else avatar.innerText = "🙂";
+
+  // ✏️ تعبئة الفورم
+  editName.value = user.name || "";
+  editAge.value = user.age || "";
+  editWeight.value = user.weight || "";
+  editHeight.value = user.height || "";
+  editGender.value = user.gender || "";
+  editBlood.value = user.blood || "لا أعرف";
+}
+
+render();
+
+// 💾 حفظ
+function save(){
+
+  user.name = document.getElementById("editName").value || user.name;
+  user.age = document.getElementById("editAge").value || user.age;
+  user.weight = document.getElementById("editWeight").value || user.weight;
+  user.height = document.getElementById("editHeight").value || user.height;
+  user.gender = document.getElementById("editGender").value || user.gender;
+  user.blood = document.getElementById("editBlood").value || user.blood;
+
+  localStorage.setItem("user", JSON.stringify(user));
+
+  alert("تم الحفظ ✅");
+
+  render();
+}
+
+// 🚪 خروج
+function logout(){
+  sessionStorage.removeItem("loggedIn");
+  location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

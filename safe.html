@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>أنا بخير</title>
+</head>
+
+<body style="text-align:center;margin-top:50px;">
+
+<h2>هل أنت بخير؟</h2>
+
+<button onclick="confirmSafe()">أنا بخير ✅</button>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+window.confirmSafe = async function(){
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    if(!id){
+        alert("الرابط غير صالح");
+        return;
+    }
+
+    try{
+        await updateDoc(doc(db, "links", id), {
+            status: "online"
+        });
+
+        alert("تم إرسال حالتك ❤️");
+    }catch(err){
+        console.error(err);
+        alert("حصل خطأ ❌");
+    }
+}
+</script>
+
+</body>
+</html>

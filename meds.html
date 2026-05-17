@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدويتي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-bg">
+
+<div class="page-wrap">
+
+<header class="inside-header fade-down">
+    <h1>أدويتي</h1>
+    <a href="home.html" class="back-btn">رجوع</a>
+</header>
+
+<section class="glass-card fade-up">
+    <h2>إضافة دواء جديد</h2>
+    <p>تابع مواعيد العلاج اليومي</p>
+
+    <input id="medName" type="text" placeholder="اسم الدواء">
+    <input id="medDose" type="text" placeholder="الجرعة / ملاحظات">
+    <input id="medTime" type="time">
+
+    <button class="main-btn full-btn" onclick="addMedicine()">
+        ➕ إضافة الدواء
+    </button>
+</section>
+
+<section class="result-box fade-up">
+    <h3>أدويتي</h3>
+    <div id="stats" style="margin-bottom:15px; font-weight:bold;"></div>
+    <div id="medList"></div>
+</section>
+
+</div>
+
+<script src="meds.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>🧠 فحص الأعراض</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+/* ===== Reset ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+
+/* ===== Background ===== */
+body {
+  background: linear-gradient(150deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  padding: 20px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Title ===== */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ===== Glass Card ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 20px;
+  animation: fadeUp 0.4s ease;
+}
+
+/* ===== Chips ===== */
+.chip {
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  display: inline-block;
+  margin: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(159, 168, 218, 0.25);
+  transform: translateY(-1px);
+}
+
+.active {
+  background: #5c6bc0;
+  border-color: #5c6bc0;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(92, 107, 192, 0.35);
+}
+
+/* ===== Inputs ===== */
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.10);
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.40);
+}
+
+textarea:focus,
+select:focus {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: #9fa8da;
+  box-shadow: 0 0 0 3px rgba(159, 168, 218, 0.15);
+}
+
+select option {
+  background: #1e1e3a;
+  color: #fff;
+}
+
+/* ===== Button ===== */
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  margin-top: 12px;
+  background: linear-gradient(135deg, #5c6bc0, #7986cb);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: "Cairo", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 16px rgba(92, 107, 192, 0.30);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(92, 107, 192, 0.42);
+  opacity: 0.92;
+}
+
+button:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ===== Status ===== */
+.status {
+  padding: 12px 16px;
+  margin-top: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.high   { background: #ef5350; color: #fff; box-shadow: 0 3px 12px rgba(239, 83, 80, 0.28); }
+.medium { background: #ffca28; color: #1a1a2e; box-shadow: 0 3px 12px rgba(255, 202, 40, 0.25); }
+.low    { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+
+/* ===== Result ===== */
+#result {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  opacity: 0.90;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+
+<body>
+
+<h2>🧠 تحليل الأعراض</h2>
+
+<div id="chips"></div>
+
+<textarea id="text" placeholder="اكتب الأعراض..."></textarea>
+
+<select id="duration">
+<option>أقل من يوم</option>
+<option>1-3 أيام</option>
+<option>أكثر من أسبوع</option>
+</select>
+
+<button onclick="analyze()">تحليل</button>
+
+<div id="status" class="status"></div>
+<div id="result"></div>
+    <!-- باقي الكود بتاعك (الـ button والـ divs) -->
+
+    </div>   <!-- آخر div -->
+
+    <!-- 🔥 الصق السكريبت هنا -->
+    <script>
+    // ================== Chips ==================
+    const symptoms = ["الصداع","الحمى","السعال","التعب","الدوخة","ألم الصدر","ضيق تنفس","ألم ظهر"];
+
+    let selected = [];
+
+    const chipsDiv = document.getElementById("chips");
+    chipsDiv.innerHTML = "";
+
+    symptoms.forEach(s => {
+      const el = document.createElement("span");
+      el.className = "chip";
+      el.textContent = s;
+      
+      el.onclick = () => {
+        el.classList.toggle("active");
+        if (selected.includes(s)) {
+          selected = selected.filter(x => x !== s);
+        } else {
+          selected.push(s);
+        }
+      };
+      chipsDiv.appendChild(el);
+    });
+
+    // ================== التحليل ==================
+    async function analyze() {
+      const textArea = document.getElementById("text").value.trim();
+      const duration = document.getElementById("duration").value;
+
+      if (!textArea && selected.length === 0) {
+        alert("❌ اكتب أعراض أو اختر من الـ Chips أولاً");
+        return;
+      }
+
+      const statusDiv = document.getElementById("status");
+      const resultDiv = document.getElementById("result");
+      
+      statusDiv.className = "status";
+      statusDiv.innerText = "جاري التحليل...";
+      resultDiv.innerHTML = "";
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            symptoms: textArea,
+            selected: selected,
+            duration: duration
+          })
+        });
+
+        if (!response.ok) throw new Error(`خطأ من السيرفر: ${response.status}`);
+
+        const data = await response.json();
+
+        statusDiv.className = `status ${data.level}`;
+        statusDiv.innerText = data.level === "high" ? "⚠️ عالي الخطورة" :
+                              data.level === "medium" ? "⚠️ متوسط" : "✅ منخفض";
+
+        resultDiv.innerHTML = `<strong>التحليل:</strong><br>${data.result || "لا يوجد تفاصيل"}`;
+
+        if (data.level === "high") {
+          setTimeout(() => window.location.href = "hospital.html", 2000);
+        }
+
+      } catch (err) {
+        console.error(err);
+        statusDiv.className = "status";
+        statusDiv.innerHTML = `❌ حدث خطأ`;
+        resultDiv.innerHTML = `<span style="color:#ef5350">${err.message}<br><br>تأكد إن السيرفر شغال</span>`;
+      }
+    }
+  
+
+// تحليل
+async function analyze(){
+
+  const text = document.getElementById("text").value;
+  const duration = document.getElementById("duration").value;
+
+  const res = await fetch("http://127.0.0.1:5000/analyze",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      symptoms: text,
+      selected: selected,
+      duration: duration
+    })
+  });
+
+  const data = await res.json();
+
+  document.getElementById("status").className = "status " + data.level;
+  document.getElementById("status").innerText = data.level;
+
+  document.getElementById("result").innerText = data.result;
+
+  // 🔥 لو خطير يروح للمستشفيات
+  if(data.level === "high"){
+    setTimeout(()=>{
+      window.location.href = "hospital.html";
+    },2000);
+  }
+}
+
+</script>
+
+</body>
+</html>

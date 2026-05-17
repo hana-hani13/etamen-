@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرب الماء</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-bg">
+
+<div class="page-wrap">
+
+    <header class="inside-header">
+        <h1>شرب الماء</h1>
+        <a href="home.html">رجوع</a>
+    </header>
+
+    <section class="glass-card">
+
+        <h2>متابعة الترطيب اليومي</h2>
+
+        <div class="water-section">
+
+            <div class="big-bottle">
+                <div class="big-fill" id="waterFill"></div>
+                <span id="waterPercent">0%</span>
+            </div>
+
+            <div class="water-info">
+
+                <h3 id="waterCount">0 / 0</h3>
+
+                <input type="number" id="cupSize" value="250">
+
+                <button class="main-btn" id="addWaterBtn">
+                    + إضافة كوب
+                </button>
+
+                <button class="main-btn" id="undoWaterBtn">
+                    تراجع
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="result-box">
+
+        <h3>سجل اليوم</h3>
+
+        <div id="waterLogs"></div>
+
+    </section>
+
+</div>
+
+<script type="module" src="water-ui.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الرئيسية - اطمّن</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-body">
+
+<!-- 🚑 زر الطوارئ -->
+<a href="tel:123" class="floating-emergency">
+📞 <span>إسعاف 123</span>
+</a>
+
+<div class="dashboard fade-up">
+
+    <!-- 🔝 Header -->
+    <div class="top-bar">
+        <div class="brand">
+            <div class="mini-logo">❤️</div>
+            <div>
+                <h2>اطمّن</h2>
+                <span>منصة ذكية لصحتك</span>
+            </div>
+        </div>
+
+        <button onclick="logout()" class="logout-btn">خروج</button>
+    </div>
+
+    <!-- 🧠 Hero -->
+    <div class="hero-box">
+        <div>
+            <small id="greetingText"></small>
+            <h1 id="welcomeText"></h1>
+            <p>كيف تشعر اليوم؟ دعنا نتابع حالتك الصحية</p>
+        </div>
+
+        <!-- 📊 Stats -->
+        <div class="hero-stats">
+
+            <div class="stat-card">
+                <h3 id="homeWater">0/8</h3>
+                <span>ماء</span>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="homeMeds">0/0</h3>
+                <span>أدوية</span>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="homeMood">🙂</h3>
+                <span>مزاج</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 🧩 الخدمات -->
+    <div class="services">
+
+        <a href="profile.html" class="service-card">
+            <h3>👤 الملف الشخصي</h3>
+            <p>عرض وتعديل بياناتك</p>
+        </a>
+
+        <a href="symptoms.html" class="service-card">
+            <h3>🩺 فحص الأعراض</h3>
+            <p>تشخيص مبدئي</p>
+        </a>
+
+        <a href="mental.html" class="service-card">
+            <h3>🧠 الحالة النفسية</h3>
+            <p>تابعي مزاجك</p>
+        </a>
+
+        <a href="water.html" class="service-card">
+            <h3>💧 شرب الماء</h3>
+            <p>تابع شربك</p>
+        </a>
+
+        <a href="meds.html" class="service-card">
+            <h3>💊 الأدوية</h3>
+            <p>مواعيد الدواء</p>
+        </a>
+
+        <a href="hospital.html" class="service-card">
+            <h3>🏥 مستشفيات</h3>
+            <p>الأقرب ليك</p>
+        </a>
+
+        <a href="safe-link.html" class="service-card">
+            <h3>🔗 رابط الاطمئنان</h3>
+            <p>شارك حالتك</p>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- 📜 Scripts -->
+<script src="notifications.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // 🔒 حماية الصفحة
+  if (!sessionStorage.getItem("loggedIn")) {
+    window.location.replace("index.html");
+    return;
+  }
+
+  const user = JSON.parse(localStorage.getItem("user")) || {};
+
+  // 👋 الترحيب
+  document.getElementById("welcomeText").innerText =
+    "مرحباً " + (user.name || "مستخدم") + " 👋";
+
+  // 🌅 صباح / مساء
+  const hour = new Date().getHours();
+  document.getElementById("greetingText").innerText =
+    hour < 12 ? "صباح الخير ☀️" : "مساء الخير 🌙";
+
+  // 📊 تحميل البيانات
+  function loadHomeData() {
+
+    // 💧 الماء (موحد بنظام ml)
+    const water = JSON.parse(localStorage.getItem("water")) || { ml: 0 };
+    const cupSize = 250;
+    const cups = Math.floor(water.ml / cupSize);
+    document.getElementById("homeWater").innerText = cups + "/8";
+
+    // 💊 الأدوية
+    const meds = JSON.parse(localStorage.getItem("meds")) || [];
+    const done = meds.filter(m => m.done).length;
+    document.getElementById("homeMeds").innerText = done + "/" + meds.length;
+
+    // 🧠 المزاج
+    const mood = JSON.parse(localStorage.getItem("mood")) || { value: "🙂" };
+    document.getElementById("homeMood").innerText = mood.value;
+  }
+
+  loadHomeData();
+
+  // 🔄 تحديث لما ترجع للصفحة
+  window.addEventListener("focus", loadHomeData);
+
+  // 🔔 إشعارات
+  if (typeof initNotifications === "function") initNotifications();
+  if (typeof waterReminder === "function") waterReminder();
+  if (typeof medsReminder === "function") medsReminder();
+
+});
+
+// 🚪 تسجيل خروج
+function logout() {
+  sessionStorage.removeItem("loggedIn");
+  window.location.replace("index.html");
+}
+
+</script>
+
+</body>
+</html>
